@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sua compra - Efrata Quitanda</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#eef3ea;color:#173a24;margin:0;padding:16px}main{max-width:420px;margin:auto;background:#fff;border-top:8px solid #f9a81b;border-radius:10px;padding:20px}h1{color:#075c28;margin:0;text-align:center}p.s{text-align:center;margin:4px 0 16px}div.l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #cbd8cc}div.t{font-size:22px;font-weight:700;border:0}small{display:block;text-align:center;margin-top:16px}</style></head>
+<body><main><h1>Efrata</h1><p class="s">Quitanda Delivery</p><div id="n">Carregando…</div><small>Este comprovante não substitui a nota fiscal.<br>Obrigado pela preferência!</small></main>
+<script>
+const n=document.getElementById('n'),R=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function add(a,b,c){const d=document.createElement('div');d.className=c||'l';for(const t of [a,b]){const s=document.createElement('span');s.textContent=t;d.append(s)}n.append(d)}
+async function abrir(){try{
+const bin=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const o=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate'))).json();
+n.textContent='';add('Compra '+o.v,o.d);
+o.i.forEach(i=>add(i[1]+'  '+i[0],R(i[2])));
+if(o.m)add('Mais '+o.m+' item(ns): veja na notinha impressa','');
+if(o.x>0)add('Desconto','- '+R(o.x));if(o.f>0)add('Entrega',R(o.f));add('Total',R(o.t),'l t');
+}catch(e){n.textContent='Não foi possível abrir a compra. Escaneie o QR Code da notinha novamente ou atualize o navegador.'}}
+onhashchange=abrir;abrir();
+</script></body></html>
